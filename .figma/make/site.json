@@ -1,0 +1,10 @@
+{
+  "description": "A premium café order-calling display for POTON COFFEE, announcing ready orders with bold typography and a dynamic 3D stack for easy pickup.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

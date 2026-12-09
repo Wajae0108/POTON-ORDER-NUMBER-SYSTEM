@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { DisplayTheme, Order, PerformanceMode } from "./types";
+import type { AlertStyle, DisplayTheme, Order, PerformanceMode } from "./types";
 
 const padOrder = (value: string) => value.padStart(3, "0").slice(-3);
 
@@ -20,6 +20,12 @@ type OrderState = {
   settingsOpen: boolean;
   muted: boolean;
   volume: number;
+  /** TTS 음성 식별자(voiceURI). 빈 문자열이면 자동 선택 */
+  voiceURI: string;
+  speechRate: number;
+  alertStyle: AlertStyle;
+  /** 알림음 전용 볼륨(0~1). 전체 볼륨과 별개로 곱해짐 */
+  alertLevel: number;
   performanceMode: PerformanceMode;
   theme: DisplayTheme;
   announcement: { order: Order; nonce: number; recalled: boolean } | null;
@@ -38,6 +44,10 @@ type OrderState = {
   toggleSettings: () => void;
   setMuted: (value: boolean) => void;
   setVolume: (value: number) => void;
+  setVoiceURI: (value: string) => void;
+  setSpeechRate: (value: number) => void;
+  setAlertStyle: (value: AlertStyle) => void;
+  setAlertLevel: (value: number) => void;
   setPerformanceMode: (mode: PerformanceMode) => void;
   setTheme: (theme: DisplayTheme) => void;
   toggleTheme: () => void;
@@ -55,6 +65,10 @@ export const useOrderStore = create<OrderState>()(
       settingsOpen: false,
       muted: false,
       volume: 0.72,
+      voiceURI: "",
+      speechRate: 1.05,
+      alertStyle: "classic",
+      alertLevel: 0.7,
       performanceMode: "auto",
       theme: "default",
       announcement: null,
@@ -136,6 +150,10 @@ export const useOrderStore = create<OrderState>()(
       toggleSettings: () => set((state) => ({ settingsOpen: !state.settingsOpen })),
       setMuted: (value) => set({ muted: value }),
       setVolume: (value) => set({ volume: value }),
+      setVoiceURI: (value) => set({ voiceURI: value }),
+      setSpeechRate: (value) => set({ speechRate: value }),
+      setAlertStyle: (value) => set({ alertStyle: value }),
+      setAlertLevel: (value) => set({ alertLevel: value }),
       setPerformanceMode: (mode) => set({ performanceMode: mode }),
       setTheme: (theme) => set({ theme }),
       toggleTheme: () =>
@@ -147,6 +165,10 @@ export const useOrderStore = create<OrderState>()(
         history: state.history,
         muted: state.muted,
         volume: state.volume,
+        voiceURI: state.voiceURI,
+        speechRate: state.speechRate,
+        alertStyle: state.alertStyle,
+        alertLevel: state.alertLevel,
         performanceMode: state.performanceMode,
         theme: state.theme,
       }),

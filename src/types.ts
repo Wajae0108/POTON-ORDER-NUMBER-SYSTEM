@@ -6,3 +6,4 @@ export type Order = {
 
 export type PerformanceMode = "auto" | "quality" | "efficient";
 export type DisplayTheme = "default" | "christmas";
+export type AlertStyle = "classic" | "dingdong" | "fanfare" | "coin" | "marimba" | "sparkle";

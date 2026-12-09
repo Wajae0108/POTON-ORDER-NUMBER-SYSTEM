@@ -21,7 +21,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
         style={{
           padding: 40,
           font: "20px/1.5 Arial, sans-serif",
-          color: "#142caa",
+          color: "#003C88",
           background: "#f5f7fc",
           height: "100%",
         }}

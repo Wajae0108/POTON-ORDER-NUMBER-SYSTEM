@@ -2,6 +2,14 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
+// potoncoffee.com과 같은 폰트 (영문 League Spartan, 한글 Noto Sans KR) — 오프라인에서도 보이도록 앱에 포함
+import '@fontsource/league-spartan/latin-400.css'
+import '@fontsource/league-spartan/latin-600.css'
+import '@fontsource/league-spartan/latin-700.css'
+import '@fontsource/league-spartan/latin-800.css'
+import '@fontsource/league-spartan/latin-900.css'
+import '@fontsource/noto-sans-kr/400.css'
+import '@fontsource/noto-sans-kr/700.css'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

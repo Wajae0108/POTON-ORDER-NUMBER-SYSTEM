@@ -21,7 +21,7 @@ function numberTexture(number: string, active: boolean) {
   const context = canvas.getContext("2d");
   if (!context) return new THREE.CanvasTexture(canvas);
   context.clearRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = active ? "#FFFFFF" : "#2348E5";
+  context.fillStyle = active ? "#FFFFFF" : "#004FB1";
   context.textAlign = "center";
   context.textBaseline = "middle";
   context.font = "800 252px Arial, sans-serif";
@@ -83,7 +83,7 @@ export function OrderBlock({ order, index, active, isNew, onLand }: OrderBlockPr
       <CuboidCollider args={[2.25, 0.54, 0.68]} />
       <RoundedBox args={[4.5, 1.08, 1.36]} radius={0.12} smoothness={5} castShadow receiveShadow>
         <meshPhysicalMaterial
-          color={active ? "#2348E5" : "#FDFEFF"}
+          color={active ? "#004FB1" : "#FDFEFF"}
           roughness={0.3}
           metalness={0}
           clearcoat={0.16}

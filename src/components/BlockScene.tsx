@@ -77,9 +77,9 @@ function Sculpture({ lowPower }: { lowPower: boolean }) {
 
   return (
     <>
-      <color attach="background" args={["#EEF2FA"]} />
+      <color attach="background" args={["#EEF2FB"]} />
       <ambientLight intensity={1.45} />
-      <hemisphereLight args={["#FFFFFF", "#B7C8FF", 1.2]} />
+      <hemisphereLight args={["#FFFFFF", "#C8D7F2", 1.2]} />
       <directionalLight
         position={[-4, 9, 6]}
         intensity={3.2}
@@ -87,7 +87,7 @@ function Sculpture({ lowPower }: { lowPower: boolean }) {
         shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
       />
-      <spotLight position={[6, 8, 4]} angle={0.45} penumbra={0.8} intensity={15} color="#DCE5FF" />
+      <spotLight position={[6, 8, 4]} angle={0.45} penumbra={0.8} intensity={15} color="#DCE3F1" />
 
       <group ref={group}>
         {blocks.map((order, index) => (

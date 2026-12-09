@@ -72,7 +72,7 @@ function speakOrder(number: string, volume: number) {
   const spoken = String(parseInt(number, 10) || number);
   const utterance = new SpeechSynthesisUtterance(`${spoken}번 고객님, 음료가 준비되었습니다.`);
   utterance.lang = "ko-KR";
-  utterance.rate = 0.95;
+  utterance.rate = 1.05;
   utterance.volume = Math.max(0, Math.min(1, volume));
   const korean = synth.getVoices().filter((voice) => voice.lang.replace("_", "-").indexOf("ko") === 0);
   if (korean.length) utterance.voice = korean[0];
@@ -113,7 +113,7 @@ export function AudioController() {
 
     // 벨 소리가 끝난 뒤 음성 안내
     const number = announcement.order.number;
-    window.setTimeout(() => speakOrder(number, volume), context ? 900 : 0);
+    window.setTimeout(() => speakOrder(number, volume), context ? 450 : 0);
   }, [announcement, muted, theme, volume]);
 
   return null;

@@ -1,5 +1,7 @@
 {
-  "description": "A premium café order-calling display for POTON COFFEE, announcing ready orders with bold typography and a dynamic 3D stack for easy pickup.",
+  "title": "Poton number",
+  "language": "ko",
+  "description": "POTON COFFEE 주문 번호 호출 디스플레이",
   "robots": {
     "index": false
   },

@@ -95,7 +95,7 @@ function Sculpture({ lowPower }: { lowPower: boolean }) {
             key={order.id}
             order={order}
             index={index}
-            active={order.id === blocks.at(-1)?.id}
+            active={order.id === blocks[blocks.length - 1]?.id}
             isNew={Boolean(order.isNew)}
             onLand={onLand}
           />

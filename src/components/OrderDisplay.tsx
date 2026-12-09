@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { useOrderStore } from "../store";
 
 export function OrderDisplay() {
-  const latest = useOrderStore((state) => state.history.at(-1));
+  const latest = useOrderStore((state) => state.history[state.history.length - 1]);
   const announcement = useOrderStore((state) => state.announcement);
   const numberRef = useRef<HTMLDivElement>(null);
 

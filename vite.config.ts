@@ -1,6 +1,7 @@
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import legacy from '@vitejs/plugin-legacy'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -21,6 +22,11 @@ export default defineConfig(({ mode }) => {
     plugins: [
 react(),
       tailwindcss(),
+      // 매장 DID(구형 안드로이드/웹OS/타이젠 브라우저)에서도 동작하도록 구형 브라우저용 번들과 폴리필을 함께 생성
+      legacy({
+        targets: ['chrome >= 49', 'android >= 5', 'safari >= 10', 'samsung >= 5', 'edge >= 15'],
+        modernPolyfills: true,
+      }),
       figmaSiteConfiguration(siteConfiguration),
       figmaPublicDirSync(),
       figmaErrorOverlayReplay(),

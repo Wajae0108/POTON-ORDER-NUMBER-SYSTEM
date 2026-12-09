@@ -105,7 +105,7 @@ export const useOrderStore = create<OrderState>()(
         });
       },
       recall: () => {
-        const order = get().history.at(-1);
+        const order = get().history[get().history.length - 1];
         if (!order) return;
         set({
           announcement: { order, nonce: Date.now(), recalled: true },

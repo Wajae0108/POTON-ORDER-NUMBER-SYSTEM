@@ -3,8 +3,34 @@
   <head>
     <!-- figma:head-start -->
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title><!-- figma:title --></title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#2348e5" />
+    <meta name="application-name" content="Poton number" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Poton number" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <script>
+      // 화면이 하얗게 멈추지 않도록, 오류가 나면 내용을 화면에 표시합니다 (구형 DID 브라우저 진단용).
+      (function () {
+        function show(msg) {
+          var root = document.getElementById('root');
+          if (!root || root.childNodes.length) return;
+          root.innerHTML =
+            '<div style="padding:40px;font:20px/1.5 Arial,sans-serif;color:#142caa;background:#f5f7fc;height:100%;box-sizing:border-box">' +
+            '<b>Poton number 실행 오류</b><br>' + String(msg).replace(/</g, '&lt;') +
+            '<br><br><small>' + navigator.userAgent.replace(/</g, '&lt;') + '</small></div>';
+        }
+        window.addEventListener('error', function (e) { show(e.message || e); });
+        window.addEventListener('unhandledrejection', function (e) { show(e.reason || e); });
+        window.addEventListener('load', function () {
+          setTimeout(function () { show('화면을 불러오지 못했습니다. 브라우저를 새로고침해 주세요.'); }, 8000);
+        });
+      })();
+    </script>
     <!-- figma:head-end -->
   </head>
   <body>

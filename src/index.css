@@ -149,10 +149,12 @@
 }
 
 .eyebrow {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 0.75vw;
-  margin-bottom: 2.2vh;
+  margin-bottom: 3.4vh;
   font-size: clamp(10px, 0.72vw, 15px);
   font-weight: 800;
   letter-spacing: 0.2em;
@@ -171,7 +173,7 @@
   margin-left: -0.04em;
   font-size: clamp(180px, 19.5vw, 390px);
   font-weight: 900;
-  line-height: 0.72;
+  line-height: 0.8;
   letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
 }

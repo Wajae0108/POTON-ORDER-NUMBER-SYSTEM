@@ -65,6 +65,26 @@ export function playCeramicImpact(intensity = 0.5) {
   window.setTimeout(() => void context.close(), 350);
 }
 
+/** "28번 고객님, 음료가 준비되었습니다." 한국어 음성 안내 (브라우저 TTS, 미지원 기기에서는 조용히 건너뜀) */
+function speakOrder(number: string, volume: number) {
+  const synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === "undefined") return;
+  const spoken = String(parseInt(number, 10) || number);
+  const utterance = new SpeechSynthesisUtterance(`${spoken}번 고객님, 음료가 준비되었습니다.`);
+  utterance.lang = "ko-KR";
+  utterance.rate = 0.95;
+  utterance.volume = Math.max(0, Math.min(1, volume));
+  const korean = synth.getVoices().filter((voice) => voice.lang.replace("_", "-").indexOf("ko") === 0);
+  if (korean.length) utterance.voice = korean[0];
+  synth.cancel();
+  synth.speak(utterance);
+}
+
+// 일부 브라우저는 음성 목록을 늦게 불러오므로 미리 요청해 둠
+if (typeof window !== "undefined" && window.speechSynthesis) {
+  window.speechSynthesis.getVoices();
+}
+
 export function AudioController() {
   const announcement = useOrderStore((state) => state.announcement);
   const muted = useOrderStore((state) => state.muted);
@@ -90,6 +110,10 @@ export function AudioController() {
       }
       window.setTimeout(() => void context.close(), 1_100);
     }
+
+    // 벨 소리가 끝난 뒤 음성 안내
+    const number = announcement.order.number;
+    window.setTimeout(() => speakOrder(number, volume), context ? 900 : 0);
   }, [announcement, muted, theme, volume]);
 
   return null;

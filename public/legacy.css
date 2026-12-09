@@ -1,0 +1,62 @@
+/* Poton number — 구형 DID/태블릿 브라우저용 폴백 스타일.
+   빌드 최적화를 거치지 않도록 public/에 두고, 메인 CSS보다 먼저 불러옵니다.
+   최신 브라우저에서는 뒤에 오는 메인 CSS(clamp 등)가 같은 속성을 덮어써서 영향이 없습니다. */
+
+/* 구형 DID 브라우저(Chrome 99 미만)는 @layer 블록을 통째로 무시하므로 필수 기본값을 한 번 더 둡니다.
+   값은 위 @layer base 및 Tailwind Preflight와 동일해 최신 브라우저 화면에는 영향이 없습니다. */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  color: #142caa;
+  background: #f5f7fc;
+}
+
+/* flex gap 미지원 브라우저(Chrome 84 미만)용 간격 — index.html에서 no-flexgap 클래스를 붙입니다 */
+.no-flexgap .experience > * + * { margin-left: 1.8vw; }
+.no-flexgap .eyebrow > * + * { margin-left: 0.75vw; }
+.no-flexgap .history-label > * + * { margin-left: 1vw; }
+.no-flexgap .history-numbers > * + * { margin-left: 3.9vw; }
+.no-flexgap .ambient-label > * + * { margin-left: 1.6vw; }
+.no-flexgap .confirmation > * + * { margin-top: 1.2vh; }
+
+.installation::before { top: 0; right: 0; bottom: 0; left: 0; }
+.composition { top: 11.5vh; right: 0; bottom: 14.2vh; left: 0; }
+
+/* clamp() 미지원(Chrome 79 미만)용 글자 크기 */
+.wordmark { font-size: 2.15vw; }
+.holiday-tag { font-size: 10px; }
+.experience { font-size: 10px; }
+.eyebrow { font-size: 10px; }
+.hero-number { font-size: 19.5vw; }
+.pickup-copy p:first-child { font-size: 15px; }
+.pickup-copy p:last-child { font-size: 11px; }
+.called-board-head { font-size: 10px; }
+.called-number-meta { font-size: 10px; }
+.called-sequence { font-size: 4vw; }
+.called-number strong { font-size: 7vw; }
+.called-number.is-latest strong { font-size: 8.8vw; }
+.performance-status { font-size: 10px; }
+.history-label { font-size: 10px; }
+.history-numbers { gap: 3.9vw; }
+.history-numbers { font-size: 2.1vw; }
+.footer-mark { font-size: 10px; }
+.ambient-label { font-size: 10px; }
+.confirmation span { font-size: 1.8vw; }
+.confirmation strong { font-size: 10px; }
+.settings-head h2 { font-size: 21px; }
+.fallback-block { font-size: 2.5vw; }

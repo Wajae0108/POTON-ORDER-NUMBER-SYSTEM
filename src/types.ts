@@ -10,3 +10,5 @@ export type Call = {
   nonce: number;
   recalled: boolean;
 };
+
+export type AlertStyle = "classic" | "dingdong" | "fanfare" | "coin" | "marimba" | "sparkle";

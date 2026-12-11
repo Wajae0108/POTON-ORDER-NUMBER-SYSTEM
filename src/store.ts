@@ -1,6 +1,43 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { Call, Order } from "./types";
+import type { AlertStyle, Call, Order } from "./types";
+
+/** 이전 버전(번호판 화면)에서 저장한 소리·음성 설정을 처음 한 번 이어받음 */
+type SoundSettings = {
+  muted: boolean;
+  volume: number;
+  voiceURI: string;
+  speechRate: number;
+  alertStyle: AlertStyle;
+  alertLevel: number;
+};
+const DEFAULT_SOUND: SoundSettings = {
+  muted: false,
+  volume: 0.85,
+  voiceURI: "",
+  speechRate: 1.05,
+  alertStyle: "classic",
+  alertLevel: 0.7,
+};
+function legacySound(): SoundSettings {
+  try {
+    const raw = window.localStorage.getItem("poton-stack-v1");
+    const old = raw ? JSON.parse(raw).state : null;
+    if (!old) return DEFAULT_SOUND;
+    const pick = <K extends keyof SoundSettings>(key: K): SoundSettings[K] =>
+      old[key] !== undefined ? old[key] : DEFAULT_SOUND[key];
+    return {
+      muted: pick("muted"),
+      volume: pick("volume"),
+      voiceURI: pick("voiceURI"),
+      speechRate: pick("speechRate"),
+      alertStyle: pick("alertStyle"),
+      alertLevel: pick("alertLevel"),
+    };
+  } catch {
+    return DEFAULT_SOUND;
+  }
+}
 
 const padOrder = (value: string) => ("000" + value).slice(-3);
 const HISTORY_LIMIT = 12;
@@ -16,6 +53,12 @@ type OrderState = {
   settingsOpen: boolean;
   muted: boolean;
   volume: number;
+  /** TTS 음성 식별자(voiceURI). 빈 문자열이면 자동 선택 */
+  voiceURI: string;
+  speechRate: number;
+  alertStyle: AlertStyle;
+  /** 알림음 전용 볼륨(0~1). 전체 볼륨과 별개로 곱해짐 */
+  alertLevel: number;
   appendDigit: (digit: string) => void;
   backspace: () => void;
   clearInput: () => void;
@@ -29,6 +72,10 @@ type OrderState = {
   toggleSettings: () => void;
   setMuted: (value: boolean) => void;
   setVolume: (value: number) => void;
+  setVoiceURI: (value: string) => void;
+  setSpeechRate: (value: number) => void;
+  setAlertStyle: (value: AlertStyle) => void;
+  setAlertLevel: (value: number) => void;
 };
 
 let nonceSeed = 0;
@@ -51,8 +98,7 @@ export const useOrderStore = create<OrderState>()(
       pendingInput: "",
       clearConfirmation: false,
       settingsOpen: false,
-      muted: false,
-      volume: 0.85,
+      ...legacySound(),
       appendDigit: (digit) =>
         set((state) => ({
           pendingInput:
@@ -114,6 +160,10 @@ export const useOrderStore = create<OrderState>()(
       toggleSettings: () => set((state) => ({ settingsOpen: !state.settingsOpen })),
       setMuted: (value) => set({ muted: value }),
       setVolume: (value) => set({ volume: value }),
+      setVoiceURI: (value) => set({ voiceURI: value }),
+      setSpeechRate: (value) => set({ speechRate: value }),
+      setAlertStyle: (value) => set({ alertStyle: value }),
+      setAlertLevel: (value) => set({ alertLevel: value }),
     }),
     {
       name: "poton-video-v1",
@@ -121,6 +171,10 @@ export const useOrderStore = create<OrderState>()(
         history: state.history,
         muted: state.muted,
         volume: state.volume,
+        voiceURI: state.voiceURI,
+        speechRate: state.speechRate,
+        alertStyle: state.alertStyle,
+        alertLevel: state.alertLevel,
       }),
     },
   ),

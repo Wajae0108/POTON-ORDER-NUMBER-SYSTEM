@@ -125,24 +125,15 @@
 .brand {
   position: absolute;
   z-index: 5;
-  top: 4.2vh;
+  top: 4.4vh;
   left: 3.4vw;
-  color: #fff;
-  font-size: 2.3vw;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  text-shadow: 0 2px 18px rgba(0, 20, 60, 0.35);
+  height: 2.2vw;
+  width: auto;
+  -webkit-filter: drop-shadow(0 2px 12px rgba(0, 20, 60, 0.35));
+  filter: drop-shadow(0 2px 12px rgba(0, 20, 60, 0.35));
 }
 
-.brand-dot {
-  display: inline-block;
-  margin-left: 0.08em;
-  font-size: 0.36em;
-  vertical-align: top;
-}
-
-/* ---------- 최근 호출 ---------- */
+/* ---------- 최근 호출 (포톤 블루 블록 + 흰 블록) ---------- */
 
 .recent {
   position: absolute;
@@ -154,8 +145,8 @@
   -webkit-box-align: stretch;
   align-items: stretch;
   overflow: hidden;
-  background: var(--cream);
-  border-radius: 0.6vw;
+  background: #fff;
+  border-radius: 1.1vw;
   box-shadow: 0 14px 40px rgba(4, 16, 40, 0.35);
   -webkit-transition: opacity 0.5s ease;
   transition: opacity 0.5s ease;
@@ -172,23 +163,24 @@
   flex-direction: column;
   -webkit-box-pack: center;
   justify-content: center;
-  padding: 0 1.3vw;
+  padding: 0 1.4vw;
   background: var(--blue);
   color: #fff;
 }
 
 .recent-label span {
-  font-size: 1.15vw;
-  font-weight: 800;
+  font-size: 1.05vw;
+  font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .recent-label small {
-  margin-top: 0.3vh;
+  margin-top: 0.2vh;
+  color: var(--soft);
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   font-size: 0.85vw;
   font-weight: 700;
-  opacity: 0.75;
 }
 
 .recent-list {
@@ -197,17 +189,17 @@
   -webkit-box-align: center;
   align-items: center;
   margin: 0;
-  padding: 1.2vh 0.6vw;
+  padding: 1.3vh 0.6vw 1vh;
   list-style: none;
 }
 
 .recent-list li {
   padding: 0 0.9vw;
-  color: rgba(0, 79, 177, 0.42);
-  font-size: 2.3vw;
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  color: rgba(0, 79, 177, 0.38);
+  font-size: 2.4vw;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -219,7 +211,7 @@
   color: var(--blue);
 }
 
-/* ---------- 호출 팝업 ---------- */
+/* ---------- 호출 팝업: 포톤 블루 블록 + 우유 띠 + 우유배달부 ---------- */
 
 .call-layer {
   position: absolute;
@@ -239,36 +231,22 @@
 
 .call-card {
   position: relative;
-  width: 44vw;
+  width: 46vw;
   overflow: hidden;
-  background: var(--cream);
-  border-radius: 1.4vw;
-  box-shadow:
-    0 40px 120px rgba(2, 12, 34, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.4);
+  background: var(--blue);
+  border-radius: 1.6vw;
+  color: #fff;
+  box-shadow: 0 40px 120px rgba(2, 12, 34, 0.55);
 }
 
 .call-card.is-entering {
-  -webkit-animation: call-in 0.75s cubic-bezier(0.2, 1.25, 0.35, 1) both;
-  animation: call-in 0.75s cubic-bezier(0.2, 1.25, 0.35, 1) both;
+  -webkit-animation: call-in 0.6s cubic-bezier(0.2, 1.25, 0.35, 1) both;
+  animation: call-in 0.6s cubic-bezier(0.2, 1.25, 0.35, 1) both;
 }
 
 .call-card.is-leaving {
   -webkit-animation: call-out 0.45s ease-in both;
   animation: call-out 0.45s ease-in both;
-}
-
-/* 빈티지 라벨처럼 이중 테두리 */
-.call-frame {
-  position: relative;
-  margin: 1.3vw 1.3vw 0;
-  padding: 3vh 2.4vw 3.6vh;
-  border: 2px solid var(--blue);
-  border-radius: 0.7vw;
-  box-shadow:
-    inset 0 0 0 5px var(--cream),
-    inset 0 0 0 6px rgba(0, 79, 177, 0.35);
-  text-align: center;
 }
 
 .call-head {
@@ -278,113 +256,192 @@
   align-items: center;
   -webkit-box-pack: justify;
   justify-content: space-between;
-  padding: 0 0.4vw 1.8vh;
-  border-bottom: 1px solid rgba(0, 79, 177, 0.2);
-  color: var(--blue);
+  padding: 3.4vh 2.6vw 0;
 }
 
-.call-brand {
-  font-size: 1.5vw;
-  font-weight: 900;
-  letter-spacing: -0.03em;
+.call-logo {
+  display: block;
+  height: 1.45vw;
+  width: auto;
 }
 
-.call-brand-dot {
-  display: inline-block;
-  margin-left: 0.08em;
-  font-size: 0.4em;
-  vertical-align: top;
-}
-
+/* potoncoffee.com의 반투명 알약 칩 */
 .call-tag {
-  padding: 0.55em 1em 0.45em;
-  border: 1.5px solid var(--blue);
+  padding: 0.5em 1.1em 0.4em;
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   font-size: 0.85vw;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
+.call-body {
+  padding: 3.2vh 2.6vw 0;
+  text-align: center;
+}
+
 .call-label {
-  margin-top: 3vh;
-  color: var(--deep);
+  color: var(--soft);
   font-size: 0.95vw;
-  font-weight: 800;
-  letter-spacing: 0.32em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.6;
 }
 
 .call-number {
-  margin-top: 1.2vh;
-  color: var(--blue);
+  margin-top: 1.4vh;
   font-size: 13.5vw;
-  font-weight: 900;
-  line-height: 0.86;
+  font-weight: 800;
+  line-height: 0.82;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  -webkit-animation: number-pop 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) 0.15s both;
-  animation: number-pop 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) 0.15s both;
+  -webkit-animation: number-pop 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) 0.1s both;
+  animation: number-pop 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) 0.1s both;
 }
 
 .call-ko {
-  margin-top: 3.2vh;
-  color: var(--ink);
+  margin-top: 3.4vh;
   font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  font-size: 2.1vw;
-  font-weight: 400;
+  font-size: 2.2vw;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 
-.call-ko strong {
-  color: var(--blue);
-  font-weight: 700;
-}
-
 .call-en {
-  margin-top: 1vh;
-  color: #5a6275;
+  margin-top: 0.8vh;
+  color: var(--soft);
   font-size: 1.05vw;
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
 
-.call-band {
+/* 물결 우유 띠 */
+.call-milk {
+  position: relative;
+  height: 8.4vw;
+  margin-top: 2.6vh;
+}
+
+.call-milk-band {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6.4vw;
+}
+
+.call-runner {
+  position: absolute;
+  z-index: 1;
+  left: 1.4vw;
+  bottom: 0.4vw;
+  width: 7.4vw;
+  -webkit-animation: runner-in 0.9s cubic-bezier(0.2, 1, 0.3, 1) 0.15s both;
+  animation: runner-in 0.9s cubic-bezier(0.2, 1, 0.3, 1) 0.15s both;
+}
+
+.call-runner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-animation: jog 0.9s ease-in-out infinite;
+  animation: jog 0.9s ease-in-out infinite;
+}
+
+.call-slogan {
+  position: absolute;
+  left: 10.4vw;
+  right: 2.6vw;
+  bottom: 1.9vw;
   display: -webkit-box;
   display: flex;
   -webkit-box-align: center;
   align-items: center;
   -webkit-box-pack: justify;
   justify-content: space-between;
-  margin-top: 1.3vw;
-  padding: 1.9vh 2.6vw;
-  background: var(--blue);
-  color: #fff;
-  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  font-size: 1.15vw;
-  font-weight: 700;
+  color: var(--blue);
 }
 
-.call-waiting {
-  padding: 0.3em 0.8em;
-  background: rgba(255, 255, 255, 0.16);
+.call-slogan span {
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 1.35vw;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.call-slogan em {
+  font-size: 1vw;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  opacity: 0.55;
+}
+
+.call-slogan em.call-waiting {
+  padding: 0.35em 0.9em;
+  background: var(--blue);
   border-radius: 999px;
-  font-size: 0.85em;
+  color: #fff;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-weight: 700;
+  opacity: 1;
 }
 
 /* 남은 시간 표시 막대 */
 .call-timer {
   position: absolute;
+  z-index: 2;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.55);
+  height: 5px;
+  background: var(--blue);
   -webkit-transform-origin: left center;
   transform-origin: left center;
   -webkit-animation: call-timer linear both;
   animation: call-timer linear both;
+}
+
+@-webkit-keyframes runner-in {
+  from {
+    opacity: 0;
+    -webkit-transform: translateX(-120%);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateX(0);
+  }
+}
+
+@keyframes runner-in {
+  from {
+    opacity: 0;
+    transform: translateX(-120%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@-webkit-keyframes jog {
+  0%,
+  100% {
+    -webkit-transform: translateY(0);
+  }
+  50% {
+    -webkit-transform: translateY(-7%);
+  }
+}
+
+@keyframes jog {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7%);
+  }
 }
 
 @-webkit-keyframes call-in {
@@ -684,7 +741,7 @@
 
 @media (max-width: 1100px) {
   .brand {
-    font-size: 26px;
+    height: 24px;
   }
   .recent-label span {
     font-size: 13px;
@@ -695,8 +752,8 @@
   .recent-list li {
     font-size: 26px;
   }
-  .call-brand {
-    font-size: 17px;
+  .call-logo {
+    height: 16px;
   }
   .call-tag,
   .call-label {
@@ -705,8 +762,11 @@
   .call-en {
     font-size: 12px;
   }
-  .call-band {
-    font-size: 13px;
+  .call-slogan span {
+    font-size: 14px;
+  }
+  .call-slogan em {
+    font-size: 11px;
   }
   .staff-pill,
   .settings-row,
@@ -746,36 +806,55 @@
 
 @media (max-aspect-ratio: 1/1) {
   .brand {
-    font-size: 5.5vw;
+    height: 5vw;
   }
   .call-card {
-    width: 86vw;
-    border-radius: 3vw;
+    width: 88vw;
+    border-radius: 4vw;
   }
-  .call-frame {
-    margin: 3vw 3vw 0;
-    padding: 3vh 4vw 3.6vh;
+  .call-head {
+    padding: 3vh 5vw 0;
   }
-  .call-brand {
-    font-size: 4vw;
+  .call-logo {
+    height: 3.6vw;
   }
   .call-tag,
   .call-label {
     font-size: 2.2vw;
   }
+  .call-body {
+    padding: 3vh 5vw 0;
+  }
   .call-number {
     font-size: 27vw;
   }
   .call-ko {
-    font-size: 4.4vw;
+    font-size: 4.6vw;
   }
   .call-en {
     font-size: 2.4vw;
   }
-  .call-band {
-    margin-top: 3vw;
-    padding: 2vh 5vw;
-    font-size: 2.8vw;
+  .call-milk {
+    height: 17vw;
+  }
+  .call-milk-band {
+    height: 13vw;
+  }
+  .call-runner {
+    left: 3vw;
+    bottom: 0.8vw;
+    width: 15vw;
+  }
+  .call-slogan {
+    left: 21vw;
+    right: 5vw;
+    bottom: 4vw;
+  }
+  .call-slogan span {
+    font-size: 3vw;
+  }
+  .call-slogan em {
+    font-size: 2.2vw;
   }
   .recent {
     right: 4vw;

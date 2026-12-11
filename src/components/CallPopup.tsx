@@ -44,26 +44,37 @@ export function CallPopup() {
         className={`call-card ${leaving ? "is-leaving" : "is-entering"}`}
         aria-label={`${spoken}번 고객님, 음료가 준비되었습니다`}
       >
-        <div className="call-frame">
-          <header className="call-head">
-            <span className="call-brand">
-              POTON<span className="call-brand-dot">●</span>
-            </span>
-            <span className="call-tag">{current.recalled ? "Recall · 다시 안내" : "Pickup ready"}</span>
-          </header>
+        <header className="call-head">
+          <img className="call-logo" src="/brand/logo-white.png" alt="Poton Coffee" />
+          <span className="call-tag">{current.recalled ? "Recall · 다시 안내" : "Pickup ready"}</span>
+        </header>
 
+        <div className="call-body">
           <div className="call-label">Order No.</div>
           <div className="call-number">{current.order.number}</div>
-
-          <p className="call-ko">
-            <strong>{spoken}번 고객님,</strong> 음료가 준비되었습니다
-          </p>
+          <p className="call-ko">{spoken}번 고객님, 음료가 준비되었습니다</p>
           <p className="call-en">Your drink is ready. Please pick it up at the counter.</p>
         </div>
 
-        <footer className="call-band">
-          <span>픽업대에서 음료를 받아 주세요</span>
-          {waiting > 0 && <span className="call-waiting">다음 호출 {waiting}건</span>}
+        {/* potoncoffee.com 배너의 물결 우유 띠 + 달리는 우유배달부 */}
+        <footer className="call-milk">
+          <svg className="call-milk-band" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M0 22 C 120 4, 240 4, 360 14 S 620 36, 800 22 S 1100 2, 1300 12 S 1500 30, 1600 18 L1600 200 L0 200 Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+          <div className="call-runner" aria-hidden="true">
+            <img src="/brand/milkman.png" alt="" />
+          </div>
+          <p className="call-slogan">
+            <span>픽업대에서 음료를 받아 주세요</span>
+            {waiting > 0 ? (
+              <em className="call-waiting">다음 호출 {waiting}건</em>
+            ) : (
+              <em>Resting Milk, Good Coffee.</em>
+            )}
+          </p>
         </footer>
         <div className="call-timer" style={{ animationDuration: `${duration}ms` }} />
       </section>

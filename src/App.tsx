@@ -20,9 +20,7 @@ export default function App() {
       <div className="stage-shade" />
       <div className="stage-dim" />
 
-      <div className="brand" aria-label="Poton Coffee">
-        POTON<span className="brand-dot">●</span>
-      </div>
+      <img className="brand" src="/brand/logo-white.png" alt="Poton Coffee" />
 
       <RecentCalls />
       <StaffStatus />

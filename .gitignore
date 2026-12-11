@@ -19,3 +19,6 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# 원본 영상 (변환본은 public/videos)
+/VIDEO/

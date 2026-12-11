@@ -26,16 +26,6 @@
             '<b>Poton number 실행 오류</b><br>' + String(msg).replace(/</g, '&lt;') +
             '<br><br><small>' + navigator.userAgent.replace(/</g, '&lt;') + '</small></div>';
         }
-        // flex gap 지원 여부 확인 → 미지원이면 html에 no-flexgap 클래스
-        try {
-          var f = document.createElement('div');
-          f.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute';
-          f.appendChild(document.createElement('div'));
-          f.appendChild(document.createElement('div'));
-          document.documentElement.appendChild(f);
-          if (f.scrollHeight !== 1) document.documentElement.className += ' no-flexgap';
-          f.parentNode.removeChild(f);
-        } catch (err) {}
         window.addEventListener('error', function (e) { show(e.message || e); });
         window.addEventListener('unhandledrejection', function (e) { show(e.reason || e); });
         window.addEventListener('load', function () {

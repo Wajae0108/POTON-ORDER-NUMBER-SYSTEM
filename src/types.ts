@@ -4,6 +4,9 @@ export type Order = {
   createdAt: number;
 };
 
-export type PerformanceMode = "auto" | "quality" | "efficient";
-export type DisplayTheme = "default" | "christmas";
-export type AlertStyle = "classic" | "dingdong" | "fanfare" | "coin" | "marimba" | "sparkle";
+/** 화면에 띄울 호출 한 건 (같은 번호를 다시 불러도 nonce로 구분) */
+export type Call = {
+  order: Order;
+  nonce: number;
+  recalled: boolean;
+};

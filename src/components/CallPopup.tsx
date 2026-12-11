@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useOrderStore } from "../store";
 
 /** 팝업 표시 시간 (대기 중인 호출이 있으면 조금 짧게) */
-const SHOW_MS = 9_000;
-const SHOW_MS_BUSY = 6_500;
+const SHOW_MS = 3_000;
+const SHOW_MS_BUSY = 2_500;
 const LEAVE_MS = 450;
 
 export function CallPopup() {

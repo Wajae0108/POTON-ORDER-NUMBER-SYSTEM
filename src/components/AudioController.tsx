@@ -180,8 +180,11 @@ function pickVoice(voiceURI: string): SpeechSynthesisVoice | undefined {
   return voices.filter((voice) => voice.voiceURI === voiceURI)[0] || voices[0];
 }
 
-/** 브라우저 TTS로 문장을 읽음 (미지원 기기에서는 조용히 건너뜀) */
-export function speak(text: string) {
+/**
+ * 브라우저 TTS로 문장을 읽음 (미지원 기기에서는 조용히 건너뜀)
+ * interrupt=false면 앞 안내가 끝난 뒤 이어서 읽음 (팝업이 짧아 연속 호출 시 음성이 잘리지 않도록)
+ */
+export function speak(text: string, interrupt = true) {
   const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
   if (!synth || typeof SpeechSynthesisUtterance === "undefined") return;
   const { volume, voiceURI, speechRate } = useOrderStore.getState();
@@ -191,7 +194,7 @@ export function speak(text: string) {
   utterance.volume = Math.max(0, Math.min(1, volume));
   const voice = pickVoice(voiceURI);
   if (voice) utterance.voice = voice;
-  synth.cancel();
+  if (interrupt) synth.cancel();
   synth.speak(utterance);
 }
 
@@ -218,7 +221,7 @@ export function AudioController() {
     const seconds = playAlert(alertStyle, volume);
     // 알림음 여운이 남아 있을 때쯤 음성 안내 시작
     const sentence = orderSentence(current.order.number);
-    window.setTimeout(() => speak(sentence), seconds * 550);
+    window.setTimeout(() => speak(sentence, false), seconds * 550);
   }, [current]);
 
   return null;

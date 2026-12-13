@@ -4,17 +4,32 @@ import type { AlertStyle } from "../types";
 
 type AudioWindow = Window & typeof globalThis & { webkitAudioContext?: typeof AudioContext };
 
-function createContext() {
-  const AudioCtor = window.AudioContext || (window as AudioWindow).webkitAudioContext;
-  return AudioCtor ? new AudioCtor() : null;
+/**
+ * 오디오 엔진은 하나만 만들어 계속 재사용 (호출마다 새로 만들면 구형 기기에서 켜지는 데 시간이 걸려 소리가 밀림)
+ * 첫 터치/키 입력 때 미리 깨워 둠
+ */
+let sharedContext: AudioContext | null = null;
+
+function getContext() {
+  if (!sharedContext) {
+    const AudioCtor = window.AudioContext || (window as AudioWindow).webkitAudioContext;
+    if (!AudioCtor) return null;
+    sharedContext = new AudioCtor();
+  }
+  return sharedContext;
 }
 
 /** 알림음 전용 출력 버스: 알림음 볼륨 → 컴프레서 → 스피커 (크게 올려도 찢어지지 않게) */
-const alertBus = new WeakMap<AudioContext, AudioNode>();
+let alertBus: { context: AudioContext; master: GainNode } | null = null;
 
 function createAlertBus(context: AudioContext, level: number) {
+  const gain = Math.max(0, level) * 4; // 슬라이더 100% = 4배
+  if (alertBus && alertBus.context === context) {
+    alertBus.master.gain.value = gain;
+    return;
+  }
   const master = context.createGain();
-  master.gain.value = Math.max(0, level) * 4; // 슬라이더 100% = 4배
+  master.gain.value = gain;
   const compressor = context.createDynamicsCompressor();
   compressor.threshold.value = -14;
   compressor.knee.value = 12;
@@ -23,10 +38,11 @@ function createAlertBus(context: AudioContext, level: number) {
   compressor.release.value = 0.2;
   master.connect(compressor);
   compressor.connect(context.destination);
-  alertBus.set(context, master);
+  alertBus = { context, master };
 }
 
-const output = (context: AudioContext): AudioNode => alertBus.get(context) || context.destination;
+const output = (context: AudioContext): AudioNode =>
+  alertBus && alertBus.context === context ? alertBus.master : context.destination;
 
 function bell(
   context: AudioContext,
@@ -97,7 +113,7 @@ export const ALERT_STYLES: { id: AlertStyle; label: string }[] = [
 /** 알림음을 예약하고, 소리가 끝나기까지 걸리는 시간(초)을 돌려줌 */
 function scheduleAlert(context: AudioContext, style: AlertStyle, volume: number): number {
   createAlertBus(context, useOrderStore.getState().alertLevel);
-  const t = context.currentTime;
+  const t = context.currentTime + 0.02;
   switch (style) {
     case "dingdong": {
       // 딩-동-댕: 3음 상승
@@ -149,11 +165,10 @@ function scheduleAlert(context: AudioContext, style: AlertStyle, volume: number)
 
 /** 알림음 하나를 재생하고 길이(초)를 돌려줌. 재생할 수 없으면 0 */
 function playAlert(style: AlertStyle, volume: number): number {
-  const context = createContext();
+  const context = getContext();
   if (!context) return 0;
-  const seconds = scheduleAlert(context, style, volume);
-  window.setTimeout(() => void context.close(), (seconds + 0.4) * 1000);
-  return seconds;
+  if (context.state === "suspended") void context.resume();
+  return scheduleAlert(context, style, volume);
 }
 
 /** 설정 화면 미리듣기: 알림음 하나만 재생 (음소거 상태에서는 재생하지 않음) */
@@ -166,8 +181,9 @@ export function previewAlert(style: AlertStyle) {
 /** 이 기기에 설치된 한국어 TTS 음성 목록 (고품질로 보이는 음성이 앞쪽) */
 export function getKoreanVoices(): SpeechSynthesisVoice[] {
   if (typeof window === "undefined" || !window.speechSynthesis) return [];
+  // 기기 안에 있는 음성(즉시 읽음)을 먼저, 인터넷을 거치는 음성(살짝 늦게 시작)은 뒤로
   const score = (voice: SpeechSynthesisVoice) =>
-    /google/i.test(voice.name) ? 0 : /natural|neural|online/i.test(voice.name) ? 1 : 2;
+    (voice.localService ? 0 : 2) + (/google|natural|neural/i.test(voice.name) ? 0 : 1);
   return window.speechSynthesis
     .getVoices()
     .filter((voice) => voice.lang.replace("_", "-").toLowerCase().indexOf("ko") === 0)
@@ -188,13 +204,38 @@ export function speak(text: string, interrupt = true) {
   const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
   if (!synth || typeof SpeechSynthesisUtterance === "undefined") return;
   const { volume, voiceURI, speechRate } = useOrderStore.getState();
+  const requestedAt = Date.now();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "ko-KR";
   utterance.rate = speechRate;
   utterance.volume = Math.max(0, Math.min(1, volume));
   const voice = pickVoice(voiceURI);
   if (voice) utterance.voice = voice;
+  // 앞 음성이 없을 때만 지연을 재서 다음 호출 때 그만큼 일찍 요청 (기기마다 TTS 반응 속도가 달라서)
+  const measurable = interrupt || (!synth.speaking && !synth.pending);
+  utterance.onstart = () => {
+    if (!measurable) return;
+    const lag = Math.min(1500, Date.now() - requestedAt);
+    speechLag = Math.round(speechLag * 0.6 + lag * 0.4);
+  };
   if (interrupt) synth.cancel();
+  synth.resume(); // 크롬에서 음성이 일시정지 상태로 멈춰 있는 버그 대비
+  synth.speak(utterance);
+}
+
+/** 이 기기에서 speak() 요청부터 실제로 소리가 나기까지 걸리는 시간 (ms, 실제 측정값으로 계속 보정) */
+let speechLag = 300;
+
+/** 무음으로 한 번 읽혀서 TTS 엔진을 미리 깨워 둠 (첫 호출이 늦게 나오는 것 방지) */
+function warmUpSpeech() {
+  const synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === "undefined" || synth.speaking) return;
+  // 공백만 읽혀서 혹시 볼륨 0을 무시하는 기기에서도 소리가 나지 않게
+  const utterance = new SpeechSynthesisUtterance(" ");
+  utterance.lang = "ko-KR";
+  utterance.volume = 0;
+  const voice = pickVoice(useOrderStore.getState().voiceURI);
+  if (voice) utterance.voice = voice;
   synth.speak(utterance);
 }
 
@@ -212,6 +253,23 @@ export function AudioController() {
   const current = useOrderStore((state) => state.current);
   const lastNonce = useRef(0);
 
+  // 첫 터치/키 입력 때 오디오·TTS를 미리 깨워 둠 (브라우저는 사용자 입력 전엔 소리를 막음)
+  useEffect(() => {
+    const unlock = () => {
+      const context = getContext();
+      if (context && context.state === "suspended") void context.resume();
+      warmUpSpeech();
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("keydown", unlock);
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, []);
+
   useEffect(() => {
     if (!current || current.nonce === lastNonce.current) return;
     lastNonce.current = current.nonce;
@@ -219,9 +277,10 @@ export function AudioController() {
     if (muted) return;
 
     const seconds = playAlert(alertStyle, volume);
-    // 알림음 여운이 남아 있을 때쯤 음성 안내 시작
+    // 알림음 여운이 남아 있을 때쯤 음성이 "실제로" 나오도록, 기기의 TTS 지연만큼 미리 요청
     const sentence = orderSentence(current.order.number);
-    window.setTimeout(() => speak(sentence, false), seconds * 550);
+    const wait = Math.max(0, seconds * 550 - speechLag);
+    window.setTimeout(() => speak(sentence, false), wait);
   }, [current]);
 
   return null;

@@ -98,6 +98,7 @@ export function SettingsOverlay() {
           {voices.map((voice) => (
             <option value={voice.voiceURI} key={voice.voiceURI}>
               {voice.name}
+              {voice.localService ? "" : " (온라인 · 살짝 늦음)"}
             </option>
           ))}
         </select>

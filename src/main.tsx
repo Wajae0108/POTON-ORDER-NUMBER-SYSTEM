@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
+import { startAutoUpdate } from './autoUpdate'
 import { ErrorBoundary } from './components/ErrorBoundary'
 // potoncoffee.com과 같은 폰트 (영문 League Spartan, 한글 Noto Sans KR) — 오프라인에서도 보이도록 앱에 포함
 import '@fontsource/league-spartan/latin-400.css'
@@ -19,6 +20,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </ErrorBoundary>
   </React.StrictMode>,
 )
+
+// 새 버전이 배포되면 켜 둔 화면이 스스로 새로고침
+if (import.meta.env.PROD) startAutoUpdate()
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {

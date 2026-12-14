@@ -12,8 +12,11 @@ import siteConfiguration from './.figma/make/site.json'
 export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
+  // 켜 둔 매장 화면이 새 배포를 알아채는 데 쓰는 번호 (src/autoUpdate.ts)
+  const buildId = process.env.VERCEL_GIT_COMMIT_SHA || String(Date.now())
 
   return {
+    define: { __BUILD_ID__: JSON.stringify(buildId) },
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
@@ -27,6 +30,12 @@ react(),
         targets: ['chrome >= 49', 'android >= 5', 'safari >= 10', 'samsung >= 5', 'edge >= 15'],
         modernPolyfills: true,
       }),
+      {
+        name: 'poton-version-file',
+        generateBundle() {
+          this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ id: buildId }) })
+        },
+      },
       figmaSiteConfiguration(siteConfiguration),
       figmaPublicDirSync(),
       figmaErrorOverlayReplay(),
